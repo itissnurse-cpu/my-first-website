@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำถามพิเศษ 💗</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe1ed, #e8dcff);
+            font-family: Tahoma, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .floating-text {
+            position: fixed;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            opacity: 0.85;
+            z-index: 0;
+            animation: float 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+            from {
+                translate: 0 0;
+            }
+            to {
+                translate: 0 -25px;
+            }
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: white;
+            width: 85%;
+            max-width: 430px;
+            padding: 35px 20px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px #9b75a533;
+        }
+
+        .picture {
+            font-size: 75px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #e76b9b;
+            font-size: 25px;
+        }
+
+        p {
+            color: #777;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 13px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        .yes {
+            background: #ff6f9f;
+            color: white;
+        }
+
+        .no {
+            background: #eeeeee;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="floating-text" style="top:10%;left:8%;background:#ff80ab;">คิดถึงนะ 💗</div>
+    <div class="floating-text" style="top:20%;right:8%;background:#9575cd;">คนพิเศษ ✨</div>
+    <div class="floating-text" style="bottom:15%;left:10%;background:#64b5f6;">รักนะ 🥰</div>
+    <div class="floating-text" style="bottom:20%;right:8%;background:#ffb74d;">ยิ้มหน่อย 💕</div>
+    <div class="floating-text" style="top:48%;left:3%;background:#81c784;">Hello!</div>
+    <div class="floating-text" style="top:65%;right:3%;background:#f06292;">Be mine 💖</div>
+
+    <div class="card">
+
+        <div class="picture">🥰💗</div>
+
+        <h1>มีคำถามอยากถาม...</h1>
+
+        <p>วันนี้คุณอยากเป็นแฟนพี่อีกไหม?</p>
+
+        <button class="yes">แน่นอนอยู่แล้ว 💗</button>
+
+        <button class="no">ไม่แน่ใจสิ 🙈</button>
+
+    </div>
+
+    <script>
+        const yesButton = document.querySelector(".yes");
+        const noButton = document.querySelector(".no");
+
+        yesButton.addEventListener("click", function() {
+            document.querySelector(".card").innerHTML = `
+                <div style="font-size:80px;">🥰💗</div>
+                <h1>เย้! ดีใจที่สุดเลย</h1>
+                <p>ขอบคุณที่ตอบตกลงนะ 💕</p>
+                <p>ขอให้วันนี้เป็นวันที่น่ารักของคุณ</p>
+            `;
+        });
+
+        noButton.addEventListener("mouseenter", function() {
+            const x = Math.random() * 150 - 75;
+            const y = Math.random() * 100 - 50;
+
+            noButton.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    </script>
+
+</body>
+</html>
